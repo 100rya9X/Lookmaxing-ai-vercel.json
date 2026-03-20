@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>LookMaxAI — Unlock Your Best Look</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Mono&display=swap" rel="stylesheet"/>
+<!-- Google AdSense — Replace ca-pub-XXXXXXXXXXXXXXXX with your AdSense ID -->
+<!-- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script> -->
+<!-- Razorpay -->
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+:root{--bg:#080810;--card:#13131f;--border:rgba(255,255,255,0.07);--pink:#ff2d78;--purple:#7c3aed;--cyan:#00e5ff;--green:#00ff88;--yellow:#ffe135;--white:#f5f5ff;--muted:#6b6b8a;}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--white);overflow-x:hidden;min-height:100vh}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.8);opacity:.5}}
+@keyframes gradShift{0%{background-position:0%}100%{background-position:200%}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes meshPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+@keyframes slideIn{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes shimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:200;display:flex;justify-content:space-between;align-items:center;padding:1rem 2.5rem;background:rgba(8,8,16,0.95);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+.logo{font-family:'Bebas Neue',sans-serif;font-size:1.8rem;letter-spacing:.1em;background:linear-gradient(90deg,var(--pink),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.nav-right{display:flex;align-items:center;gap:.8rem}
+.nav-free-badge{font-size:.65rem;font-weight:700;background:rgba(0,255,136,.1);border:1px solid rgba(0,255,136,.3);color:var(--green);padding:.25rem .7rem;border-radius:100px}
+.nav-btn{background:linear-gradient(135deg,var(--pink),var(--purple));color:white;border:none;padding:.55rem 1.5rem;font-family:'Plus Jakarta Sans',sans-serif;font-size:.8rem;font-weight:700;border-radius:100px;cursor:pointer;transition:all .3s}
+.nav-btn:hover{transform:scale(1.05);box-shadow:0 0 20px rgba(255,45,120,.4)}
+.nav-premium-btn{background:linear-gradient(135deg,var(--yellow),#ff8c00);color:#080810;border:none;padding:.55rem 1.5rem;font-family:'Plus Jakarta Sans',sans-serif;font-size:.8rem;font-weight:800;border-radius:100px;cursor:pointer;transition:all .3s}
+.nav-premium-btn:hover{transform:scale(1.05);box-shadow:0 0 20px rgba(255,225,53,.4)}
+
+/* HERO */
+.hero{min-height:92vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:6rem 2rem 3rem;position:relative;overflow:hidden}
+.hero-mesh{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 60% 50% at 20% 30%,rgba(255,45,120,.13) 0%,transparent 60%),radial-gradient(ellipse 50% 60% at 80% 70%,rgba(124,58,237,.16) 0%,transparent 60%),radial-gradient(ellipse 40% 40% at 60% 10%,rgba(0,229,255,.07) 0%,transparent 50%);animation:meshPulse 8s ease-in-out infinite}
+.badge{display:inline-flex;align-items:center;gap:.5rem;background:rgba(255,45,120,.1);border:1px solid rgba(255,45,120,.3);border-radius:100px;padding:.4rem 1rem;font-size:.7rem;font-weight:600;color:var(--pink);margin-bottom:1.8rem;animation:fadeUp .7s .1s both}
+.badge-dot{width:6px;height:6px;border-radius:50%;background:var(--pink);animation:pulse 1.5s infinite}
+.hero-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(4rem,12vw,9rem);line-height:.88;letter-spacing:.02em;margin-bottom:1.4rem;animation:fadeUp .8s .2s both}
+.grad{background:linear-gradient(90deg,var(--pink),var(--purple),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-size:200%;animation:gradShift 4s linear infinite}
+.hero-sub{font-size:clamp(.9rem,2vw,1.05rem);line-height:1.75;color:var(--muted);max-width:500px;margin:0 auto 2rem;animation:fadeUp .8s .3s both}
+.hero-sub strong{color:var(--white)}
+.hero-btns{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;animation:fadeUp .8s .4s both}
+.hero-btn{background:linear-gradient(135deg,var(--pink),var(--purple));color:white;border:none;padding:1rem 2.5rem;font-family:'Plus Jakarta Sans',sans-serif;font-size:.95rem;font-weight:800;border-radius:100px;cursor:pointer;transition:all .3s}
+.hero-btn:hover{transform:translateY(-3px);box-shadow:0 12px 40px rgba(255,45,120,.45)}
+.hero-btn-premium{background:linear-gradient(135deg,var(--yellow),#ff8c00);color:#080810;border:none;padding:1rem 2.5rem;font-family:'Plus Jakarta Sans',sans-serif;font-size:.95rem;font-weight:800;border-radius:100px;cursor:pointer;transition:all .3s}
+.hero-btn-premium:hover{transform:translateY(-3px);box-shadow:0 12px 40px rgba(255,225,53,.4)}
+.stats{display:flex;gap:2.5rem;margin-top:3rem;flex-wrap:wrap;justify-content:center;animation:fadeUp .8s .5s both}
+.stat-num{font-family:'Bebas Neue',sans-serif;font-size:2.2rem;background:linear-gradient(135deg,var(--pink),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.stat-lbl{font-size:.68rem;color:var(--muted);font-weight:500}
+
+/* SECTION */
+.section{max-width:860px;margin:0 auto;padding:2rem 1.5rem 4rem}
+.chip{display:inline-flex;background:rgba(124,58,237,.15);border:1px solid rgba(124,58,237,.3);border-radius:100px;padding:.32rem .9rem;font-size:.68rem;font-weight:600;color:#a78bfa;letter-spacing:.08em;margin-bottom:.8rem}
+.sec-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.2rem,5vw,3.5rem);letter-spacing:.03em;line-height:1;margin-bottom:.6rem}
+.sec-sub{font-size:.88rem;color:var(--muted);line-height:1.75;margin-bottom:1.8rem;max-width:460px}
+
+/* FREE COUNTER */
+.free-counter{background:rgba(0,255,136,.06);border:1px solid rgba(0,255,136,.2);border-radius:14px;padding:1rem 1.2rem;margin-bottom:1.2rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem}
+.free-counter-text{font-size:.82rem;color:var(--green);font-weight:600}
+.free-counter-sub{font-size:.7rem;color:var(--muted);margin-top:.1rem}
+.upgrade-link{font-size:.75rem;font-weight:700;color:var(--yellow);cursor:pointer;text-decoration:underline}
+
+/* AD BANNER */
+.ad-banner{background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:12px;padding:1rem;text-align:center;margin-bottom:1rem;min-height:80px;display:flex;align-items:center;justify-content:center}
+.ad-label{font-size:.6rem;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.3rem}
+
+/* UPLOAD */
+.upload-zone{border:2px dashed rgba(255,45,120,.3);border-radius:20px;padding:3rem 2rem;text-align:center;background:rgba(255,45,120,.03);transition:all .3s;cursor:pointer;margin-bottom:.8rem;position:relative}
+.upload-zone:hover,.upload-zone.drag{border-color:var(--pink);background:rgba(255,45,120,.07);transform:scale(1.01)}
+.upload-zone input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.btn-main{width:100%;background:linear-gradient(135deg,var(--pink),var(--purple));color:white;border:none;padding:1.1rem;font-family:'Plus Jakarta Sans',sans-serif;font-size:1rem;font-weight:800;border-radius:14px;cursor:pointer;transition:all .3s;margin-bottom:.6rem}
+.btn-main:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(255,45,120,.4)}
+.btn-cam{width:100%;background:rgba(0,229,255,.1);border:1px solid rgba(0,229,255,.3);color:var(--cyan);padding:.85rem;font-family:'Plus Jakarta Sans',sans-serif;font-size:.88rem;font-weight:700;border-radius:12px;cursor:pointer;transition:all .3s;margin-bottom:.7rem;display:flex;align-items:center;justify-content:center;gap:.5rem}
+.btn-cam:hover{background:rgba(0,229,255,.18)}
+.btn-ghost{width:100%;background:transparent;color:var(--muted);border:1px solid var(--border);padding:.75rem;font-family:'Plus Jakarta Sans',sans-serif;font-size:.82rem;font-weight:600;border-radius:12px;cursor:pointer;transition:all .3s;margin-top:.5rem}
+.btn-ghost:hover{border-color:var(--pink);color:var(--pink)}
+.error-box{background:rgba(255,45,120,.08);border:1px solid rgba(255,45,120,.25);border-radius:14px;padding:1rem 1.2rem;font-size:.85rem;color:rgba(255,150,170,1);margin-bottom:1rem;display:none}
+.analyzing{text-align:center;padding:3rem 1rem;display:none}
+.spinner{width:58px;height:58px;border-radius:50%;border:3px solid var(--border);border-top-color:var(--pink);border-right-color:var(--purple);animation:spin 1s linear infinite;margin:0 auto 1.4rem}
+.an-steps{display:flex;flex-direction:column;gap:.45rem;text-align:left;max-width:270px;margin:1.4rem auto 0}
+.an-step{display:flex;align-items:center;gap:.6rem;font-size:.77rem;color:var(--muted);opacity:.35;transition:all .5s}
+.an-step.on{opacity:1;color:var(--white)}
+
+/* RESULTS */
+#results{display:none;animation:slideIn .6s ease both}
+.score-banner{background:linear-gradient(135deg,rgba(255,45,120,.15),rgba(124,58,237,.15));border:1px solid rgba(255,45,120,.2);border-radius:20px;padding:1.6rem;display:flex;align-items:center;gap:1.2rem;margin-bottom:1rem;flex-wrap:wrap;position:relative}
+.score-ring-wrap{position:relative;width:110px;height:110px;flex-shrink:0}
+.score-num-overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:1.6rem;background:linear-gradient(135deg,var(--pink),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1.2rem 1.4rem;margin-bottom:.8rem;transition:all .3s}
+.card:hover{border-color:rgba(255,45,120,.3);transform:translateY(-2px)}
+.card-head{display:flex;align-items:center;gap:.5rem;margin-bottom:.7rem}
+.card-icon{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:.9rem;flex-shrink:0}
+.card-title{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.card-body{font-size:.85rem;line-height:1.75;color:var(--white)}
+.card-body ul{list-style:none;display:flex;flex-direction:column;gap:.3rem}
+.card-body ul li::before{content:'→ ';color:var(--pink);font-weight:700}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-bottom:.8rem}
+.tip-card{background:linear-gradient(135deg,rgba(255,45,120,.12),rgba(124,58,237,.12));border:1px solid rgba(255,45,120,.25);border-radius:16px;padding:1.2rem;margin-bottom:.8rem}
+.mini-bar-row{display:flex;align-items:center;gap:.6rem;margin-bottom:.5rem}
+.mini-bar-lbl{font-size:.68rem;color:var(--muted);width:78px;flex-shrink:0}
+.mini-bar-track{flex:1;height:6px;background:rgba(255,255,255,.05);border-radius:100px;overflow:hidden}
+.mini-bar-fill{height:100%;border-radius:100px;background:linear-gradient(90deg,var(--pink),var(--purple));width:0;transition:width 1.4s cubic-bezier(.23,1,.32,1)}
+.mini-bar-val{font-family:'Space Mono',monospace;font-size:.6rem;color:var(--pink);width:22px;text-align:right;flex-shrink:0}
+
+/* TABS */
+.tab-bar{display:flex;gap:.4rem;margin-bottom:1.2rem;flex-wrap:wrap}
+.tab-btn{background:rgba(255,255,255,.05);border:none;color:var(--white);padding:.45rem .9rem;border-radius:100px;font-size:.72rem;font-weight:600;cursor:pointer;transition:all .2s;font-family:'Plus Jakarta Sans',sans-serif}
+.tab-btn.active{background:linear-gradient(135deg,var(--pink),var(--purple))}
+.tab-content{display:none}
+.tab-content.active{display:block;animation:slideIn .4s ease both}
+
+/* PREMIUM LOCK */
+.premium-lock{background:rgba(255,225,53,.05);border:1px solid rgba(255,225,53,.25);border-radius:16px;padding:2rem;text-align:center;margin-bottom:.8rem}
+.lock-icon{font-size:2.5rem;margin-bottom:.8rem}
+.lock-title{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;color:var(--yellow);margin-bottom:.4rem}
+.lock-sub{font-size:.85rem;color:var(--muted);line-height:1.6;margin-bottom:1.2rem}
+.unlock-btn{background:linear-gradient(135deg,var(--yellow),#ff8c00);color:#080810;border:none;padding:.9rem 2rem;font-family:'Plus Jakarta Sans',sans-serif;font-size:.9rem;font-weight:800;border-radius:100px;cursor:pointer;transition:all .3s}
+.unlock-btn:hover{transform:translateY(-2px);box-shadow:0 8px 25px rgba(255,225,53,.4)}
+.per-scan-btn{background:rgba(255,45,120,.15);border:1px solid rgba(255,45,120,.3);color:var(--pink);padding:.7rem 1.5rem;font-family:'Plus Jakarta Sans',sans-serif;font-size:.82rem;font-weight:700;border-radius:100px;cursor:pointer;transition:all .3s;margin-top:.6rem;display:inline-block}
+.per-scan-btn:hover{background:rgba(255,45,120,.25)}
+
+/* BEFORE/AFTER */
+.ba-tabs{display:flex;gap:.4rem;margin-bottom:1rem;flex-wrap:wrap}
+.ba-tab{background:rgba(255,255,255,.05);border:none;color:var(--muted);padding:.4rem .9rem;border-radius:100px;font-size:.72rem;font-weight:600;cursor:pointer;transition:all .2s;font-family:'Plus Jakarta Sans',sans-serif}
+.ba-tab.active{background:linear-gradient(135deg,var(--pink),var(--purple));color:var(--white)}
+.ba-grid{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.ba-side{border-radius:12px;padding:1rem}
+.lb-input-row{display:flex;gap:.5rem;margin-bottom:1rem}
+.lb-input{flex:1;background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:10px;padding:.6rem .9rem;color:var(--white);font-family:'Plus Jakarta Sans',sans-serif;font-size:.82rem;outline:none}
+.lb-input:focus{border-color:var(--pink)}
+.lb-submit{background:linear-gradient(135deg,var(--pink),var(--purple));border:none;color:white;padding:.6rem 1.2rem;border-radius:10px;font-weight:700;font-size:.78rem;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif}
+.lb-entry{display:flex;align-items:center;gap:.7rem;padding:.6rem .8rem;border-radius:10px;border:1px solid rgba(255,255,255,.05);margin-bottom:.4rem}
+.cmp-grid{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-bottom:.8rem}
+.cmp-drop{border:2px dashed rgba(0,229,255,.3);border-radius:12px;cursor:pointer;overflow:hidden;transition:all .3s;min-height:120px;display:flex;align-items:center;justify-content:center}
+.cmp-drop:hover{border-color:var(--cyan);background:rgba(0,229,255,.05)}
+.save-btns{display:flex;gap:.6rem;flex-wrap:wrap}
+.save-btn{flex:1;border:none;padding:.75rem 1rem;border-radius:10px;font-weight:800;font-size:.78rem;cursor:pointer;min-width:100px;font-family:'Plus Jakarta Sans',sans-serif;transition:all .3s}
+.save-btn:hover{transform:translateY(-2px)}
+
+/* PRICING */
+#pricing{padding:5rem 2rem;max-width:860px;margin:0 auto}
+.pricing-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin-top:2rem}
+.pricing-card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:2rem;text-align:center;transition:all .3s;position:relative}
+.pricing-card.popular{border-color:rgba(255,225,53,.4);background:rgba(255,225,53,.04)}
+.pricing-card:hover{transform:translateY(-4px)}
+.popular-badge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,var(--yellow),#ff8c00);color:#080810;font-size:.65rem;font-weight:800;padding:.25rem .9rem;border-radius:100px;white-space:nowrap}
+.plan-name{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;margin-bottom:.3rem}
+.plan-price{font-family:'Bebas Neue',sans-serif;font-size:3.5rem;line-height:1;margin-bottom:.3rem}
+.plan-price span{font-size:1.2rem}
+.plan-per{font-size:.72rem;color:var(--muted);margin-bottom:1.2rem}
+.plan-features{list-style:none;display:flex;flex-direction:column;gap:.5rem;margin-bottom:1.5rem;text-align:left}
+.plan-features li{font-size:.82rem;color:var(--white);display:flex;align-items:center;gap:.5rem}
+.plan-features li.no{color:var(--muted);text-decoration:line-through}
+.plan-btn{width:100%;border:none;padding:.9rem;font-family:'Plus Jakarta Sans',sans-serif;font-size:.88rem;font-weight:800;border-radius:12px;cursor:pointer;transition:all .3s}
+.plan-btn:hover{transform:translateY(-2px)}
+
+/* CAMERA MODAL */
+#cameraModal{position:fixed;inset:0;background:rgba(0,0,0,.95);z-index:9999;display:none;flex-direction:column;align-items:center;justify-content:center;padding:1rem}
+#cameraModal.open{display:flex}
+.cam-inner{width:100%;max-width:500px}
+.cam-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:.8rem}
+#camVideo{width:100%;border-radius:16px;border:2px solid rgba(255,45,120,.4)}
+#camCanvas{display:none}
+.cam-close{background:rgba(255,45,120,.2);border:1px solid rgba(255,45,120,.4);color:var(--pink);width:36px;height:36px;border-radius:50%;cursor:pointer;font-weight:700}
+.cam-capture{width:100%;margin-top:.8rem;background:linear-gradient(135deg,var(--pink),var(--purple));border:none;color:white;padding:1rem;border-radius:14px;font-weight:800;font-size:1rem;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:500;display:none;align-items:center;justify-content:center;padding:1rem}
+.modal-overlay.open{display:flex}
+.modal-box{background:#13131f;border:1px solid rgba(255,225,53,.3);border-radius:20px;padding:2.5rem;max-width:440px;width:100%;text-align:center;animation:slideIn .4s ease}
+.modal-title{font-family:'Bebas Neue',sans-serif;font-size:2rem;color:var(--yellow);margin-bottom:.4rem}
+.modal-sub{font-size:.88rem;color:var(--muted);line-height:1.6;margin-bottom:1.5rem}
+.modal-features{list-style:none;display:flex;flex-direction:column;gap:.4rem;margin-bottom:1.5rem;text-align:left}
+.modal-features li{font-size:.82rem;display:flex;align-items:center;gap:.5rem}
+.modal-pay-btn{width:100%;background:linear-gradient(135deg,var(--yellow),#ff8c00);color:#080810;border:none;padding:1rem;font-family:'Plus Jakarta Sans',sans-serif;font-size:1rem;font-weight:800;border-radius:12px;cursor:pointer;margin-bottom:.6rem}
+.modal-pay-btn:hover{transform:translateY(-2px);box-shadow:0 8px 25px rgba(255,225,53,.4)}
+.modal-close{background:transparent;border:none;color:var(--muted);font-size:.82rem;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif}
+
+footer{border-top:1px solid var(--border);padding:1.6rem 2rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.8rem}
+.foot-logo{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;background:linear-gradient(90deg,var(--pink),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+
+@media(max-width:640px){
+  nav{padding:1rem 1.2rem}
+  .grid2,.cmp-grid,.ba-grid,.pricing-grid{grid-template-columns:1fr}
+  .stats{gap:1.5rem}
+  .save-btns{flex-direction:column}
+  .hero-btns{flex-direction:column;align-items:center}
+}
+</style>
+</head>
+<body>
+
+<!-- CAMERA MODAL -->
+<div id="cameraModal">
+  <div class="cam-inner">
+    <div class="cam-header">
+      <div class="logo">LookMaxAI</div>
+      <button class="cam-close" onclick="closeCamera()">✕</button>
+    </div>
+    <video id="camVideo" autoplay playsinline muted></video>
+    <canvas id="camCanvas"></canvas>
+    <p style="font-size:.74rem;color:#6b6b8a;text-align:center;margin-top:.4rem">Position your face clearly 👆 Good lighting = better results</p>
+    <button class="cam-capture" onclick="capturePhoto()">📸 Capture & Analyze</button>
+  </div>
+</div>
+
+<!-- PREMIUM MODAL -->
+<div class="modal-overlay" id="premiumModal">
+  <div class="modal-box">
+    <div style="font-size:2.5rem;margin-bottom:.5rem">👑</div>
+    <div class="modal-title">Go Premium!</div>
+    <div class="modal-sub">Unlock unlimited analyses + all premium features for just ₹99/month</div>
+    <ul class="modal-features">
+      <li>✅ Unlimited face analyses</li>
+      <li>✅ Before/After comparison</li>
+      <li>✅ Compare two faces</li>
+      <li>✅ Download score card</li>
+      <li>✅ Priority results</li>
+      <li>✅ Leaderboard access</li>
+    </ul>
+    <button class="modal-pay-btn" onclick="startPayment('subscription')">💳 Pay ₹99/month — Razorpay</button>
+    <div style="font-size:.72rem;color:#6b6b8a;margin-bottom:.8rem">or</div>
+    <button class="modal-pay-btn" style="background:linear-gradient(135deg,var(--pink),var(--purple));color:white" onclick="startPayment('single')">⚡ Single Analysis ₹19</button>
+    <br/><button class="modal-close" onclick="closeModal('premiumModal')">Maybe later</button>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">LookMaxAI</div>
+  <div class="nav-right">
+    <span class="nav-free-badge" id="freeCountBadge">2 Free Left</span>
+    <button class="nav-premium-btn" onclick="openModal('premiumModal')">👑 Go Premium ₹99</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-mesh"></div>
+  <div class="badge"><div class="badge-dot"></div>AI-Powered · 2 Free Analyses Daily · Real Results</div>
+  <h1 class="hero-title">UNLOCK YOUR<br><span class="grad">BEST LOOK</span></h1>
+  <p class="hero-sub">Real AI analyzes your unique face — <strong>score, hairstyle, skincare, jawline & style tips</strong>. 2 free daily or go unlimited with Premium.</p>
+  <div class="hero-btns">
+    <button class="hero-btn" onclick="goTo('analyzer')">Analyze My Face 🔥</button>
+    <button class="hero-btn-premium" onclick="openModal('premiumModal')">👑 Premium ₹99/month</button>
+  </div>
+  <div class="stats">
+    <div><div class="stat-num">50K+</div><div class="stat-lbl">Faces Analyzed</div></div>
+    <div><div class="stat-num">4.9★</div><div class="stat-lbl">Rating</div></div>
+    <div><div class="stat-num">₹99</div><div class="stat-lbl">Premium/Month</div></div>
+    <div><div class="stat-num">100%</div><div class="stat-lbl">Accurate AI</div></div>
+  </div>
+</section>
+
+<!-- AD BANNER TOP -->
+<div class="section" style="padding-bottom:0;padding-top:1rem">
+  <div class="ad-banner">
+    <div>
+      <div class="ad-label">Advertisement</div>
+      <!-- Google AdSense Ad Unit — Replace with your ad code -->
+      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="XXXXXXXXXX" data-ad-format="auto" data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+      <div style="font-size:.75rem;color:#6b6b8a">Ad space — Configure Google AdSense</div>
+    </div>
+  </div>
+</div>
+
+<!-- ANALYZER -->
+<section id="analyzer" class="section">
+  <div class="chip">✨ AI FACE ANALYZER</div>
+  <h2 class="sec-title">Drop Your Photo.<br>Get Your Score.</h2>
+  <p class="sec-sub">Clear front-facing photo · Good lighting · Unique results every time</p>
+
+  <!-- FREE COUNTER -->
+  <div class="free-counter" id="freeCounter">
+    <div>
+      <div class="free-counter-text" id="freeCountText">🎁 2 Free Analyses Remaining Today</div>
+      <div class="free-counter-sub">Resets every 24 hours</div>
+    </div>
+    <span class="upgrade-link" onclick="openModal('premiumModal')">Upgrade to Unlimited 👑</span>
+  </div>
+
+  <div class="error-box" id="errorBox"></div>
+
+  <div id="uploadState">
+    <button class="btn-cam" onclick="openCamera()">📱 Take Photo with Camera</button>
+    <div class="upload-zone" id="uploadZone">
+      <input type="file" id="fileInput" accept="image/*" onchange="handleFile(this.files[0])"/>
+      <div style="font-size:3rem;margin-bottom:.7rem">📸</div>
+      <div style="font-size:1.05rem;font-weight:700;margin-bottom:.3rem">Upload Your Photo</div>
+      <div style="font-size:.78rem;color:#6b6b8a">Click or drag & drop · JPG, PNG, WEBP · Max 20MB</div>
+    </div>
+  </div>
+
+  <div id="previewState" style="display:none">
+    <img id="imgPreview" style="display:block;width:100%;max-height:300px;object-fit:cover;border-radius:16px;margin-bottom:1rem;border:1px solid rgba(255,255,255,.07)" alt="preview"/>
+    <button class="btn-main" onclick="startAnalysis()">🔍 Analyze My Look!</button>
+    <button class="btn-ghost" onclick="resetAll()">↺ Choose Different Photo</button>
+  </div>
+
+  <div class="analyzing" id="analyzingState">
+    <div class="spinner"></div>
+    <div style="font-weight:700;font-size:1.05rem;margin-bottom:.3rem">AI is analyzing your unique face...</div>
+    <div style="font-size:.78rem;color:#6b6b8a">Hang tight ✨</div>
+    <div class="an-steps">
+      <div class="an-step" id="st0">🔍 Scanning facial structure...</div>
+      <div class="an-step" id="st1">📐 Measuring symmetry...</div>
+      <div class="an-step" id="st2">💇 Matching hairstyles...</div>
+      <div class="an-step" id="st3">✨ Personalizing skincare...</div>
+      <div class="an-step" id="st4">👔 Building style blueprint...</div>
+    </div>
+  </div>
+
+  <!-- RESULTS -->
+  <div id="results">
+    <img id="resultImg" style="width:100%;max-height:220px;object-fit:cover;border-radius:14px;margin-bottom:1rem;border:1px solid rgba(255,255,255,.07)" alt=""/>
+
+    <div class="tab-bar">
+      <button class="tab-btn active" onclick="showTab('tResults',this)">📊 Results</button>
+      <button class="tab-btn" onclick="showTabPremium('tBefore',this)">🔄 Before/After 👑</button>
+      <button class="tab-btn" onclick="showTab('tSave',this)">💾 Save</button>
+      <button class="tab-btn" onclick="showTabPremium('tLeader',this)">🏆 Leaderboard</button>
+      <button class="tab-btn" onclick="showTabPremium('tCompare',this)">⚡ Compare 👑</button>
+    </div>
+
+    <!-- RESULTS TAB -->
+    <div class="tab-content active" id="tResults">
+      <div class="score-banner">
+        <div class="score-ring-wrap">
+          <svg viewBox="0 0 100 100" style="width:110px;height:110px;transform:rotate(-90deg)">
+            <circle cx="50" cy="50" r="44" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="8"/>
+            <circle id="scoreArc" cx="50" cy="50" r="44" fill="none" stroke="url(#rg)" stroke-width="8" stroke-linecap="round" stroke-dasharray="0 276.46"/>
+            <defs><linearGradient id="rg" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#ff2d78"/><stop offset="100%" stop-color="#7c3aed"/></linearGradient></defs>
+          </svg>
+          <div class="score-num-overlay"><span id="scoreNum">--</span></div>
+        </div>
+        <div style="flex:1">
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:1.6rem;margin-bottom:.2rem" id="scoreLabel">--</div>
+          <div style="font-size:.83rem;color:#6b6b8a;line-height:1.6" id="scoreDesc"></div>
+          <div id="faceShape" style="display:none;margin-top:.4rem;display:inline-flex;background:rgba(124,58,237,.15);border:1px solid rgba(124,58,237,.3);border-radius:100px;padding:.2rem .7rem;font-size:.63rem;color:#a78bfa;font-weight:600"></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head"><div class="card-icon" style="background:rgba(255,45,120,.15)">📊</div><div class="card-title">Feature Breakdown</div></div>
+        <div id="subScores"></div>
+      </div>
+      <div class="card" id="faceAnalysisCard"></div>
+      <div class="grid2">
+        <div class="card" id="hairCard"></div>
+        <div class="card" id="jawCard"></div>
+        <div class="card" id="morningCard"></div>
+        <div class="card" id="eveningCard"></div>
+      </div>
+      <div class="card" id="styleCard"></div>
+      <div class="tip-card" id="topTipCard"></div>
+
+      <!-- AD BETWEEN RESULTS -->
+      <div class="ad-banner" style="margin-top:.8rem">
+        <div>
+          <div class="ad-label">Advertisement</div>
+          <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="YYYYYYYYYY" data-ad-format="auto" data-full-width-responsive="true"></ins>
+          <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+          <div style="font-size:.75rem;color:#6b6b8a">Ad — Configure AdSense</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BEFORE/AFTER TAB (PREMIUM) -->
+    <div class="tab-content" id="tBefore">
+      <div id="baContent"></div>
+    </div>
+
+    <!-- SAVE TAB -->
+    <div class="tab-content" id="tSave">
+      <div class="card">
+        <div class="card-head"><div class="card-icon" style="background:rgba(0,255,136,.15)">💾</div><div class="card-title">Save & Share</div></div>
+        <div class="save-btns">
+          <button class="save-btn" style="background:linear-gradient(135deg,#00ff88,#00e5ff);color:#080810" onclick="downloadCard()">📥 Download</button>
+          <button class="save-btn" style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:#f5f5ff" onclick="copyScore()">📋 Copy</button>
+          <button class="save-btn" style="background:linear-gradient(135deg,var(--pink),var(--purple));color:white" onclick="shareScore()">🔗 Share</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- LEADERBOARD TAB (PREMIUM) -->
+    <div class="tab-content" id="tLeader">
+      <div id="lbContent"></div>
+    </div>
+
+    <!-- COMPARE TAB (PREMIUM) -->
+    <div class="tab-content" id="tCompare">
+      <div id="cmpContent"></div>
+    </div>
+
+    <button class="btn-ghost" onclick="resetAll()" style="margin-top:.5rem">↺ Analyze Another Photo</button>
+  </div>
+</section>
+
+<!-- PRICING SECTION -->
+<section id="pricing">
+  <div style="text-align:center">
+    <div class="chip">💰 PRICING</div>
+    <h2 class="sec-title">Simple, <span style="background:linear-gradient(90deg,var(--yellow),#ff8c00);-webkit-background-clip:text;-webkit-text-fill-color:transparent">Transparent</span> Pricing</h2>
+    <p style="font-size:.88rem;color:var(--muted);margin-bottom:0">Start free, upgrade when ready</p>
+  </div>
+  <div class="pricing-grid">
+    <div class="pricing-card">
+      <div class="plan-name">Free</div>
+      <div class="plan-price"><span>₹</span>0</div>
+      <div class="plan-per">Forever free</div>
+      <ul class="plan-features">
+        <li>✅ 2 analyses per day</li>
+        <li>✅ Full looksmax score</li>
+        <li>✅ Hair & style tips</li>
+        <li>✅ Skincare routine</li>
+        <li class="no">❌ Before/After</li>
+        <li class="no">❌ Compare faces</li>
+        <li class="no">❌ Download card</li>
+        <li class="no">❌ Leaderboard</li>
+      </ul>
+      <button class="plan-btn" style="background:rgba(255,255,255,.06);border:1px solid var(--border);color:var(--white)" onclick="goTo('analyzer')">Start Free 🔥</button>
+    </div>
+    <div class="pricing-card popular">
+      <div class="popular-badge">⭐ MOST POPULAR</div>
+      <div class="plan-name" style="color:var(--yellow)">Premium 👑</div>
+      <div class="plan-price" style="background:linear-gradient(135deg,var(--yellow),#ff8c00);-webkit-background-clip:text;-webkit-text-fill-color:transparent"><span>₹</span>99</div>
+      <div class="plan-per">per month · Cancel anytime</div>
+      <ul class="plan-features">
+        <li>✅ <strong>Unlimited</strong> analyses</li>
+        <li>✅ Full looksmax score</li>
+        <li>✅ Hair & style tips</li>
+        <li>✅ Skincare routine</li>
+        <li>✅ Before/After comparison</li>
+        <li>✅ Compare two faces</li>
+        <li>✅ Download score card</li>
+        <li>✅ Leaderboard</li>
+      </ul>
+      <button class="plan-btn" style="background:linear-gradient(135deg,var(--yellow),#ff8c00);color:#080810" onclick="startPayment('subscription')">Get Premium 👑</button>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:1rem">
+    <div style="font-size:.78rem;color:var(--muted)">Or pay per analysis — <span style="color:var(--pink);cursor:pointer;font-weight:700" onclick="startPayment('single')">₹19 per scan</span></div>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-logo">LookMaxAI</div>
+  <div style="font-size:.7rem;color:#6b6b8a">© 2024 LookMaxAI · Made with 🔥</div>
+</footer>
+
+<canvas id="shareCanvas" style="display:none"></canvas>
+
+<script>
+// ====================================================
+// CONFIG — Update these after Vercel deploy
+// ====================================================
+const BACKEND_URL = '/api/analyze';
+// RAZORPAY KEY — Get from razorpay.com dashboard
+const RAZORPAY_KEY = 'rzp_test_XXXXXXXXXXXXXXXX';
+// Replace with your live key: rzp_live_XXXXXXXXXXXXXXXX
+
+// ====================================================
+// STATE
+// ====================================================
+let currentImg=null,currentBase64=null,currentResult=null;
+let baData={},cmpA=null,cmpB=null,cmpB64A=null,cmpB64B=null,camStream=null;
+let isPremium = false;
+
+// ====================================================
+// FREE LIMIT SYSTEM (2 per day)
+// ====================================================
+function getFreeCount(){
+  const today=new Date().toDateString();
+  const saved=JSON.parse(localStorage.getItem('lmx_free')||'{"date":"","count":0}');
+  if(saved.date!==today) return 2; // reset daily
+  return Math.max(0, 2-saved.count);
+}
+
+function useFreeCount(){
+  const today=new Date().toDateString();
+  const saved=JSON.parse(localStorage.getItem('lmx_free')||'{"date":"","count":0}');
+  const count = saved.date===today ? saved.count+1 : 1;
+  localStorage.setItem('lmx_free',JSON.stringify({date:today,count}));
+}
+
+function updateFreeUI(){
+  const left=getFreeCount();
+  const badge=$('freeCountBadge');
+  const text=$('freeCountText');
+  if(isPremium){
+    badge.textContent='👑 Premium';
+    badge.style.background='rgba(255,225,53,.1)';
+    badge.style.borderColor='rgba(255,225,53,.3)';
+    badge.style.color='#ffe135';
+    text.textContent='👑 Premium — Unlimited Analyses';
+    $('freeCounter').style.background='rgba(255,225,53,.05)';
+    $('freeCounter').style.borderColor='rgba(255,225,53,.2)';
+  } else {
+    badge.textContent=left+' Free Left';
+    text.textContent=`🎁 ${left} Free ${left===1?'Analysis':'Analyses'} Remaining Today`;
+    if(left===0){ badge.style.background='rgba(255,45,120,.1)'; badge.style.borderColor='rgba(255,45,120,.3)'; badge.style.color='#ff2d78'; }
+  }
+}
+
+// ====================================================
+// PAYMENT — RAZORPAY
+// ====================================================
+function startPayment(type){
+  const options={
+    key: RAZORPAY_KEY,
+    amount: type==='subscription' ? 9900 : 1900, // paise
+    currency: 'INR',
+    name: 'LookMaxAI',
+    description: type==='subscription' ? 'Premium Monthly Subscription' : 'Single Face Analysis',
+    image: 'https://via.placeholder.com/100x100.png?text=LMX',
+    handler: function(response){
+      // Payment successful!
+      if(type==='subscription'){
+        isPremium=true;
+        localStorage.setItem('lmx_premium','true');
+        localStorage.setItem('lmx_premium_expiry', Date.now()+(30*24*60*60*1000));
+        closeModal('premiumModal');
+        updateFreeUI();
+        alert('🎉 Welcome to Premium! Enjoy unlimited analyses!');
+      } else {
+        // Single scan — allow one more analysis
+        const saved=JSON.parse(localStorage.getItem('lmx_free')||'{"date":"","count":0}');
+        saved.count=Math.max(0,saved.count-1);
+        localStorage.setItem('lmx_free',JSON.stringify(saved));
+        closeModal('premiumModal');
+        updateFreeUI();
+        alert('✅ Payment successful! You can now analyze.');
+      }
+    },
+    prefill:{ name:'', email:'', contact:'' },
+    theme:{ color:'#ff2d78' }
+  };
+  const rzp=new Razorpay(options);
+  rzp.open();
+}
+
+// Check premium status on load
+function checkPremium(){
+  const expiry=localStorage.getItem('lmx_premium_expiry');
+  if(expiry && Date.now()<parseInt(expiry)){
+    isPremium=true;
+  } else {
+    isPremium=false;
+    localStorage.removeItem('lmx_premium');
+    localStorage.removeItem('lmx_premium_expiry');
+  }
+}
+
+// ====================================================
+// HELPERS
+// ====================================================
+function $(id){return document.getElementById(id)}
+function show(id){$(id).style.display='block'}
+function hide(id){$(id).style.display='none'}
+function showErr(msg){const b=$('errorBox');b.textContent='⚠️ '+msg;b.style.display='block'}
+function hideErr(){$('errorBox').style.display='none'}
+function wait(ms){return new Promise(r=>setTimeout(r,ms))}
+function goTo(id){$(id).scrollIntoView({behavior:'smooth',block:'start'})}
+function openModal(id){$(id).classList.add('open')}
+function closeModal(id){$(id).classList.remove('open')}
+
+function getLabel(s){
+  if(s>=9)return'Sigma Tier 🔱';
+  if(s>=8)return'Alpha Rising 👑';
+  if(s>=7)return'Glow-Up Era 🌟';
+  if(s>=6)return'Solid Foundation ⚡';
+  if(s>=5)return'Mid Maxxer 📈';
+  return'Grindset Mode 💪';
+}
+
+async function compressImg(file){
+  return new Promise((res,rej)=>{
+    const img=new Image(),url=URL.createObjectURL(file);
+    img.onload=()=>{
+      URL.revokeObjectURL(url);
+      const c=document.createElement('canvas');
+      const maxW=1024,scale=img.width>maxW?maxW/img.width:1;
+      c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale);
+      c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+      const dataUrl=c.toDataURL('image/jpeg',0.88);
+      res({dataUrl,base64:dataUrl.split(',')[1]});
+    };
+    img.onerror=rej;img.src=url;
+  });
+}
+
+async function callBackend(base64){
+  const res=await fetch(BACKEND_URL,{
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({image:base64})
+  });
+  const data=await res.json();
+  if(!res.ok||data.error)throw new Error(data.error||'Server error');
+  return data.result;
+}
+
+// ====================================================
+// FILE HANDLING
+// ====================================================
+async function handleFile(file){
+  if(!file)return;
+  hideErr();
+  if(!file.type.startsWith('image/')){showErr('Please upload a JPG, PNG or WEBP image.');return;}
+  if(file.size>20*1024*1024){showErr('Image too large. Use an image under 20MB.');return;}
+  try{
+    const{dataUrl,base64}=await compressImg(file);
+    currentImg=dataUrl;currentBase64=base64;
+    $('imgPreview').src=dataUrl;
+    hide('uploadState');show('previewState');
+  }catch{showErr('Could not read image. Try another photo.');}
+}
+
+const uz=$('uploadZone');
+uz.addEventListener('dragover',e=>{e.preventDefault();uz.classList.add('drag');});
+uz.addEventListener('dragleave',()=>uz.classList.remove('drag'));
+uz.addEventListener('drop',e=>{e.preventDefault();uz.classList.remove('drag');if(e.dataTransfer.files[0])handleFile(e.dataTransfer.files[0]);});
+
+// ====================================================
+// CAMERA
+// ====================================================
+async function openCamera(){
+  try{
+    camStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:1280}}});
+    $('camVideo').srcObject=camStream;
+    $('cameraModal').classList.add('open');
+  }catch{showErr('Camera not available. Please upload a photo.');}
+}
+function closeCamera(){if(camStream){camStream.getTracks().forEach(t=>t.stop());camStream=null;}$('cameraModal').classList.remove('open');}
+function capturePhoto(){
+  const v=$('camVideo'),c=$('camCanvas');
+  c.width=v.videoWidth;c.height=v.videoHeight;
+  c.getContext('2d').drawImage(v,0,0);
+  const dataUrl=c.toDataURL('image/jpeg',0.88);
+  currentImg=dataUrl;currentBase64=dataUrl.split(',')[1];
+  $('imgPreview').src=dataUrl;
+  closeCamera();hide('uploadState');show('previewState');
+}
+
+// ====================================================
+// ANALYSIS
+// ====================================================
+async function startAnalysis(){
+  if(!currentBase64){showErr('Please upload a photo first!');return;}
+
+  // Check free limit
+  if(!isPremium && getFreeCount()<=0){
+    openModal('premiumModal');
+    return;
+  }
+
+  hideErr();
+  hide('previewState');
+  $('analyzingState').style.display='block';
+  hide('results');
+
+  const steps=['st0','st1','st2','st3','st4'];
+  for(let i=0;i<steps.length;i++){await wait(680);$(steps[i]).classList.add('on');}
+
+  try{
+    const r=await callBackend(currentBase64);
+
+    // Use free count only if not premium
+    if(!isPremium) useFreeCount();
+    updateFreeUI();
+
+    currentResult=r;
+    renderResults(r);
+    $('analyzingState').style.display='none';
+    show('results');
+    $('results').scrollIntoView({behavior:'smooth',block:'start'});
+  }catch(err){
+    $('analyzingState').style.display='none';
+    show('previewState');
+    let msg=err.message||'Something went wrong.';
+    if(msg.includes('fetch')||msg.includes('Network'))msg='Cannot reach server. Make sure the app is deployed on Vercel.';
+    showErr(msg);
+  }
+}
+
+// ====================================================
+// RENDER RESULTS
+// ====================================================
+function renderResults(r){
+  $('resultImg').src=currentImg;
+  const circ=2*Math.PI*44,dash=(r.overallScore/10)*circ;
+  $('scoreArc').setAttribute('stroke-dasharray',`${dash} ${circ}`);
+  $('scoreArc').style.transition='stroke-dasharray 1.2s cubic-bezier(.23,1,.32,1)';
+  $('scoreNum').textContent=r.overallScore+'/10';
+  $('scoreLabel').textContent=getLabel(r.overallScore);
+  $('scoreDesc').textContent=r.scoreDesc||'';
+  if(r.faceShape){$('faceShape').textContent='Face: '+r.faceShape;$('faceShape').style.display='inline-flex';}
+
+  const ss=$('subScores');ss.innerHTML='';
+  Object.entries(r.subScores||{}).forEach(([k,v])=>{
+    ss.innerHTML+=`<div class="mini-bar-row"><div class="mini-bar-lbl">${k}</div><div class="mini-bar-track"><div class="mini-bar-fill" data-w="${v}%" style="width:0%"></div></div><div class="mini-bar-val">${v}</div></div>`;
+  });
+  setTimeout(()=>{document.querySelectorAll('.mini-bar-fill').forEach(b=>b.style.width=b.dataset.w);},200);
+
+  $('faceAnalysisCard').innerHTML=`<div class="card-head"><div class="card-icon" style="background:rgba(255,45,120,.15)">🔍</div><div class="card-title">Your Face Analysis</div></div><div class="card-body">${r.faceAnalysis||''}</div>`;
+  $('hairCard').innerHTML=`<div class="card-head"><div class="card-icon" style="background:rgba(124,58,237,.15)">💇</div><div class="card-title">Hairstyles</div></div><div class="card-body"><ul>${(r.hairstyleSuggestions||[]).map(h=>`<li>${h}</li>`).join('')}</ul></div>`;
+  $('jawCard').innerHTML=`<div class="card-head"><div class="card-icon" style="background:rgba(0,229,255,.15)">🦴</div><div class="card-title">Jawline Tips</div></div><div class="card-body"><ul>${(r.jawlineTips||[]).map(t=>`<li>${t}</li>`).join('')}</ul></div>`;
+  $('morningCard').innerHTML=`<div class="card-head"><div class="card-icon" style="background:rgba(0,255,136,.15)">☀️</div><div class="card-title">Morning Skincare</div></div><div class="card-body"><ul>${(r.skincareRoutine?.morning||[]).map(s=>`<li>${s}</li>`).join('')}</ul></div>`;
+  $('eveningCard').innerHTML=`<div class="card-head"><div class="card-icon" style="background:rgba(255,225,53,.15)">🌙</div><div class="card-title">Evening Skincare</div></div><div class="card-body"><ul>${(r.skincareRoutine?.evening||[]).map(s=>`<li>${s}</li>`).join('')}</ul></div>`;
+  $('styleCard').innerHTML=`<div class="card-head"><div class="card-icon" style="background:rgba(255,45,120,.15)">👔</div><div class="card-title">Style Advice</div></div><div class="card-body"><ul>${(r.styleTips||[]).map(t=>`<li>${t}</li>`).join('')}</ul></div>`;
+  $('topTipCard').innerHTML=`<div class="card-head"><div class="card-icon" style="background:rgba(255,45,120,.15)">🔥</div><div class="card-title">Top Looksmax Tip</div></div><div style="font-size:.92rem;font-weight:700;line-height:1.6">${r.topTip||''}</div>`;
+
+  baData=r.beforeAfterTips||{};
+  renderPremiumTabs();
+  renderLeaderboard();
+}
+
+// ====================================================
+// TABS
+// ====================================================
+function showTab(id,btn){
+  document.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  $(id).classList.add('active');btn.classList.add('active');
+}
+
+function showTabPremium(id,btn){
+  if(!isPremium){
+    openModal('premiumModal');
+    return;
+  }
+  showTab(id,btn);
+}
+
+// ====================================================
+// PREMIUM TABS CONTENT
+// ====================================================
+function renderPremiumTabs(){
+  // Before/After
+  $('baContent').innerHTML=`
+    <div class="card">
+      <div class="card-head"><div class="card-icon" style="background:rgba(255,45,120,.15)">📊</div><div class="card-title">Before / After</div></div>
+      <div class="ba-tabs">
+        <button class="ba-tab active" onclick="showBaTab('hair',this)">💇 Hair</button>
+        <button class="ba-tab" onclick="showBaTab('skin',this)">✨ Skin</button>
+        <button class="ba-tab" onclick="showBaTab('jaw',this)">🦴 Jaw</button>
+        <button class="ba-tab" onclick="showBaTab('style',this)">👔 Style</button>
+      </div>
+      <div class="ba-grid">
+        <div class="ba-side" style="background:rgba(255,45,120,.06);border:1px solid rgba(255,45,120,.15)">
+          <div style="font-size:.62rem;font-weight:700;color:#ff2d78;text-transform:uppercase;margin-bottom:.5rem">⬛ NOW</div>
+          <img id="baImg" src="${currentImg}" style="width:100%;border-radius:8px;margin-bottom:.5rem;opacity:.85"/>
+          <p id="baNow" style="font-size:.77rem;color:#6b6b8a;line-height:1.6;margin:0">—</p>
+        </div>
+        <div class="ba-side" style="background:rgba(0,255,136,.06);border:1px solid rgba(0,255,136,.15)">
+          <div style="font-size:.62rem;font-weight:700;color:#00ff88;text-transform:uppercase;margin-bottom:.5rem">✅ POTENTIAL</div>
+          <div style="width:100%;aspect-ratio:4/3;border-radius:8px;margin-bottom:.5rem;background:linear-gradient(135deg,rgba(255,45,120,.2),rgba(124,58,237,.2));display:flex;align-items:center;justify-content:center;font-size:2.5rem">🚀</div>
+          <p id="baPot" style="font-size:.77rem;color:#00ff88;line-height:1.6;margin:0">—</p>
+        </div>
+      </div>
+    </div>`;
+  showBaTab('hair', document.querySelector('.ba-tab'));
+
+  // Compare
+  $('cmpContent').innerHTML=`
+    <div class="card">
+      <div class="card-head"><div class="card-icon" style="background:rgba(0,229,255,.15)">⚡</div><div class="card-title">Compare Two Photos</div></div>
+      <div class="cmp-grid">
+        <div><input type="file" id="cmpFileA" accept="image/*" style="display:none" onchange="loadCmpImg('A',this.files[0])"/>
+        <div class="cmp-drop" id="cmpDropA" onclick="document.getElementById('cmpFileA').click()"><div style="text-align:center;padding:1.5rem"><div style="font-size:2rem">📸</div><div style="font-size:.75rem;color:#6b6b8a;margin-top:.3rem">Photo A</div></div></div></div>
+        <div><input type="file" id="cmpFileB" accept="image/*" style="display:none" onchange="loadCmpImg('B',this.files[0])"/>
+        <div class="cmp-drop" id="cmpDropB" onclick="document.getElementById('cmpFileB').click()"><div style="text-align:center;padding:1.5rem"><div style="font-size:2rem">📸</div><div style="font-size:.75rem;color:#6b6b8a;margin-top:.3rem">Photo B</div></div></div></div>
+      </div>
+      <button class="btn-main" id="cmpBtn" style="display:none;background:linear-gradient(135deg,#00e5ff,#7c3aed)" onclick="runCompare()">⚡ Compare Both</button>
+      <div id="cmpAnalyzing" style="display:none;text-align:center;padding:1.5rem"><div class="spinner" style="width:40px;height:40px"></div><div id="cmpStatus" style="font-size:.82rem;color:#6b6b8a;margin-top:.5rem">Analyzing...</div></div>
+      <div id="cmpResults"></div>
+    </div>`;
+}
+
+function renderLeaderboard(){
+  let board=[];try{board=JSON.parse(localStorage.getItem('lmx_board')||'[]');}catch{}
+  $('lbContent').innerHTML=`
+    <div class="card">
+      <div class="card-head"><div class="card-icon" style="background:rgba(255,225,53,.15)">🏆</div><div class="card-title">Leaderboard</div></div>
+      <div id="lbAddRow"><div class="lb-input-row">
+        <input type="text" class="lb-input" id="lbName" placeholder="Your name..."/>
+        <button class="lb-submit" onclick="addToBoard()">Submit 🔥</button>
+      </div></div>
+      <div id="lbAdded" style="display:none;font-size:.78rem;color:#00ff88;margin-bottom:.8rem;font-weight:600">✅ Added to board!</div>
+      <div id="leaderboard">${board.length===0?'<div style="font-size:.82rem;color:#6b6b8a;text-align:center;padding:1rem">No entries yet — be first! 👑</div>':board.map((e,i)=>{const c=['#ffe135','#aaa','#cd7f32'];return`<div class="lb-entry" style="background:${i===0?'rgba(255,225,53,.06)':'rgba(255,255,255,.02)'}"><span style="font-family:'Bebas Neue',sans-serif;font-size:1.1rem;color:${c[i]||'#6b6b8a'};width:24px">#${i+1}</span><div style="flex:1"><div style="font-size:.82rem;font-weight:700">${e.name}</div><div style="font-size:.63rem;color:#6b6b8a">${e.label}</div></div><span style="font-family:'Bebas Neue',sans-serif;font-size:1.3rem;background:linear-gradient(135deg,#ff2d78,#7c3aed);-webkit-background-clip:text;-webkit-text-fill-color:transparent">${e.score}/10</span></div>`;}).join('')}</div>
+    </div>`;
+}
+
+function showBaTab(key,btn){
+  if(!btn)return;
+  document.querySelectorAll('.ba-tab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  const parts=(baData[key]||'Current state | Improved state').split('|');
+  const now=document.getElementById('baNow');
+  const pot=document.getElementById('baPot');
+  if(now)now.textContent=(parts[0]||'—').trim();
+  if(pot)pot.textContent=(parts[1]||'Apply suggestions').trim();
+}
+
+function addToBoard(){
+  const nameEl=document.getElementById('lbName');
+  const name=nameEl?.value.trim();
+  if(!name||!currentResult){alert('Enter your name!');return;}
+  let board=[];try{board=JSON.parse(localStorage.getItem('lmx_board')||'[]');}catch{}
+  board.push({name,score:currentResult.overallScore,label:getLabel(currentResult.overallScore),time:Date.now()});
+  board.sort((a,b)=>b.score-a.score);board=board.slice(0,20);
+  try{localStorage.setItem('lmx_board',JSON.stringify(board));}catch{}
+  document.getElementById('lbAddRow').style.display='none';
+  document.getElementById('lbAdded').style.display='block';
+  renderLeaderboard();
+}
+
+async function loadCmpImg(side,file){
+  if(!file)return;
+  const{dataUrl,base64}=await compressImg(file);
+  if(side==='A'){cmpA=dataUrl;cmpB64A=base64;$('cmpDropA').innerHTML=`<img src="${dataUrl}" style="width:100%;border-radius:10px"/>`;} 
+  else{cmpB=dataUrl;cmpB64B=base64;$('cmpDropB').innerHTML=`<img src="${dataUrl}" style="width:100%;border-radius:10px"/>`;}
+  if(cmpA&&cmpB)$('cmpBtn').style.display='block';
+}
+
+async function runCompare(){
+  hide('cmpBtn');show('cmpAnalyzing');$('cmpResults').innerHTML='';
+  try{
+    $('cmpStatus').textContent='Analyzing Photo A...';
+    const rA=await callBackend(cmpB64A);
+    $('cmpStatus').textContent='Analyzing Photo B...';
+    const rB=await callBackend(cmpB64B);
+    hide('cmpAnalyzing');
+    const win=rA.overallScore>rB.overallScore?`Photo A wins! ${rA.overallScore}/10 🎉`:rB.overallScore>rA.overallScore?`Photo B wins! ${rB.overallScore}/10 🎉`:`Tie! ${rA.overallScore}/10 🤝`;
+    $('cmpResults').innerHTML=`<div class="cmp-grid" style="margin-top:.8rem">
+      ${[['A',rA,cmpA,'#ff2d78'],['B',rB,cmpB,'#00e5ff']].map(([s,r,img,c])=>`
+        <div style="background:rgba(255,255,255,.03);border:1px solid ${c}30;border-radius:12px;padding:.9rem">
+          <div style="font-size:.62rem;font-weight:700;color:${c};margin-bottom:.4rem">Photo ${s}</div>
+          <img src="${img}" style="width:100%;border-radius:8px;margin-bottom:.4rem"/>
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:1.4rem;background:linear-gradient(135deg,${c},#7c3aed);-webkit-background-clip:text;-webkit-text-fill-color:transparent">${r.overallScore}/10</div>
+          <div style="font-size:.72rem;font-weight:700">${getLabel(r.overallScore)}</div>
+        </div>`).join('')}
+      <div style="grid-column:span 2;background:rgba(255,225,53,.06);border:1px solid rgba(255,225,53,.2);border-radius:12px;padding:.9rem">
+        <div style="font-size:.7rem;font-weight:700;color:#ffe135;margin-bottom:.3rem">🏆 VERDICT</div>
+        <div style="font-size:.92rem;font-weight:700">${win}</div>
+      </div>
+    </div>`;
+  }catch(e){hide('cmpAnalyzing');$('cmpBtn').style.display='block';showErr('Compare failed: '+e.message);}
+}
+
+// ====================================================
+// SAVE & SHARE
+// ====================================================
+async function downloadCard(){
+  if(!currentResult){alert('Analyze first!');return;}
+  const c=$('shareCanvas');c.width=800;c.height=480;
+  const ctx=c.getContext('2d');
+  const bg=ctx.createLinearGradient(0,0,800,480);bg.addColorStop(0,'#080810');bg.addColorStop(1,'#13131f');
+  ctx.fillStyle=bg;ctx.fillRect(0,0,800,480);
+  ctx.font='bold 28px sans-serif';ctx.fillStyle='#ff2d78';ctx.fillText('LookMaxAI 🔥',36,50);
+  ctx.font='bold 100px sans-serif';ctx.fillStyle='#ff2d78';ctx.fillText(currentResult.overallScore,36,170);
+  ctx.font='bold 24px sans-serif';ctx.fillStyle='#f5f5ff';ctx.fillText('/10',160,155);
+  ctx.fillText(getLabel(currentResult.overallScore),36,208);
+  ctx.font='16px sans-serif';ctx.fillStyle='#6b6b8a';ctx.fillText('Face: '+(currentResult.faceShape||'—'),36,238);
+  let y=275;
+  Object.entries(currentResult.subScores||{}).forEach(([k,v])=>{
+    ctx.font='13px sans-serif';ctx.fillStyle='#6b6b8a';ctx.fillText(k,36,y);
+    ctx.fillStyle='rgba(255,255,255,.07)';ctx.fillRect(120,y-11,180,7);
+    const g=ctx.createLinearGradient(120,0,300,0);g.addColorStop(0,'#ff2d78');g.addColorStop(1,'#7c3aed');
+    ctx.fillStyle=g;ctx.fillRect(120,y-11,180*(v/100),7);
+    ctx.font='bold 12px sans-serif';ctx.fillStyle='#ff2d78';ctx.fillText(v,308,y);y+=25;
+  });
+  if(currentImg){
+    const img=new Image();img.src=currentImg;
+    await new Promise(r=>{img.onload=r;});
+    ctx.save();ctx.beginPath();
+    if(ctx.roundRect)ctx.roundRect(510,55,260,360,14);else ctx.rect(510,55,260,360);
+    ctx.clip();ctx.drawImage(img,510,55,260,360);ctx.restore();
+  }
+  ctx.font='italic 12px sans-serif';ctx.fillStyle='rgba(255,255,255,.3)';
+  ctx.fillText('💡 '+(currentResult.topTip||'').substring(0,85),36,455);
+  const a=document.createElement('a');a.download='LookMaxAI.png';a.href=c.toDataURL('image/png');a.click();
+}
+
+function copyScore(){
+  if(!currentResult){alert('Analyze first!');return;}
+  const t=`🔥 LookMaxAI Score: ${currentResult.overallScore}/10 — ${getLabel(currentResult.overallScore)}\n📊 ${Object.entries(currentResult.subScores||{}).map(([k,v])=>k+':'+v).join(' | ')}\n💡 ${currentResult.topTip||''}\n🚀 Try LookMaxAI free!`;
+  navigator.clipboard?.writeText(t).then(()=>alert('✅ Copied!')).catch(()=>alert('Copy failed.'));
+}
+
+function shareScore(){
+  if(!currentResult){alert('Analyze first!');return;}
+  if(navigator.share)navigator.share({title:'My LookMaxAI Score',text:`I scored ${currentResult.overallScore}/10! ${getLabel(currentResult.overallScore)} 🔥`});
+  else copyScore();
+}
+
+function resetAll(){
+  currentImg=null;currentBase64=null;currentResult=null;
+  cmpA=null;cmpB=null;cmpB64A=null;cmpB64B=null;
+  hide('previewState');hide('results');$('analyzingState').style.display='none';show('uploadState');
+  $('fileInput').value='';hideErr();
+  document.querySelectorAll('.an-step').forEach(s=>s.classList.remove('on'));
+  goTo('analyzer');
+}
+
+// ====================================================
+// INIT
+// ====================================================
+checkPremium();
+updateFreeUI();
+</script>
+</body>
+</html>
